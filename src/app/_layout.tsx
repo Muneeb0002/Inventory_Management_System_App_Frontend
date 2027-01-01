@@ -43,8 +43,8 @@ export default function RootLayout() {
       };
 
   const stackScreenOptions = {
-    headerStyle: { backgroundColor: colors.surface },
-    headerTintColor: colors.text,
+    headerStyle: { backgroundColor: colors.primary },
+    headerTintColor: '#FFFFFF',
     headerShadowVisible: false,
     contentStyle: { backgroundColor: colors.background },
   };
@@ -53,7 +53,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <ThemeProvider value={navigationTheme}>
-          <StatusBar style={isDark ? 'light' : 'dark'} />
+          <StatusBar style="light" />
           <Stack screenOptions={stackScreenOptions}>
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="(auth)" options={{ headerShown: false }} />
@@ -65,7 +65,7 @@ export default function RootLayout() {
             />
             <Stack.Screen
               name="products/[id]"
-              options={{ title: 'Product Details' }}
+              options={{ headerShown: false }}
             />
             <Stack.Screen
               name="products/edit/[id]"

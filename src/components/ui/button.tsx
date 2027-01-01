@@ -90,7 +90,7 @@ export function Button({
           backgroundColor,
           borderColor,
           borderWidth: variant === 'outline' || variant === 'secondary' ? 1 : 0,
-          borderRadius: radius.md,
+          borderRadius: radius.full,
           paddingVertical: verticalPadding,
           paddingHorizontal: spacing.lg,
           gap: spacing.sm,

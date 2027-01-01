@@ -1,14 +1,14 @@
 import { Platform, type ViewStyle } from 'react-native';
 
 export const lightColors = {
-  primary: '#0F766E',
-  primaryMuted: '#CCFBF1',
+  primary: '#0B57D0',
+  primaryMuted: '#E8F0FE',
   primaryText: '#FFFFFF',
 
-  background: '#F4F6F8',
+  background: '#F7F9FC',
   surface: '#FFFFFF',
-  surfaceMuted: '#EEF2F6',
-  border: '#DCE2E8',
+  surfaceMuted: '#F1F5F9',
+  border: '#E2E8F0',
 
   text: '#0F172A',
   textSecondary: '#475569',
@@ -30,9 +30,9 @@ export const lightColors = {
 } as const;
 
 export const darkColors = {
-  primary: '#14B8A6',
-  primaryMuted: '#134E4A',
-  primaryText: '#042F2E',
+  primary: '#3B82F6',
+  primaryMuted: '#1E3A8A',
+  primaryText: '#FFFFFF',
 
   background: '#0B1120',
   surface: '#111827',
@@ -104,27 +104,27 @@ export const shadows: Record<'sm' | 'md', ViewStyle> = {
       shadowColor: '#0F172A',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: 0.06,
-      shadowRadius: 3,
+      shadowRadius: 4,
     },
     android: {
       elevation: 2,
     },
     default: {
-      boxShadow: '0px 1px 3px rgba(15, 23, 42, 0.08)',
+      boxShadow: '0px 1px 4px rgba(15, 23, 42, 0.08)',
     },
   }),
   md: Platform.select<ViewStyle>({
     ios: {
-      shadowColor: '#0F172A',
+      shadowColor: '#0B57D0',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.1,
-      shadowRadius: 10,
+      shadowOpacity: 0.14,
+      shadowRadius: 12,
     },
     android: {
       elevation: 5,
     },
     default: {
-      boxShadow: '0px 4px 12px rgba(15, 23, 42, 0.12)',
+      boxShadow: '0px 4px 14px rgba(15, 23, 42, 0.14)',
     },
   }),
 };

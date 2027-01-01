@@ -36,9 +36,9 @@ export function SearchBar({
         {
           backgroundColor: colors.surface,
           borderColor: colors.border,
-          borderRadius: radius.md,
-          paddingLeft: spacing.md,
-          paddingRight: onScanPress ? spacing.xs : spacing.md,
+          borderRadius: radius.full,
+          paddingLeft: spacing.lg,
+          paddingRight: onScanPress ? spacing.xs + 2 : spacing.lg,
           gap: spacing.sm,
         },
         style,
@@ -74,7 +74,7 @@ export function SearchBar({
             styles.scanButton,
             {
               backgroundColor: colors.primaryMuted,
-              borderRadius: radius.sm,
+              borderRadius: radius.full,
             },
             pressed && styles.pressed,
           ]}>

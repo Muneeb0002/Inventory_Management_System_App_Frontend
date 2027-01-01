@@ -76,7 +76,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: colors.surface }]}>
       <StatusBar style="light" />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -86,105 +86,109 @@ export default function LoginScreen() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[
             styles.scrollContent,
-            { paddingBottom: Math.max(insets.bottom, spacing.lg) + spacing.md },
+            { backgroundColor: colors.surface },
           ]}>
-          {/* Curved Hero Header */}
+          {/* Top Dark Atmospheric Brand Hero */}
           <View
             style={[
               styles.hero,
               {
-                backgroundColor: colors.primary,
-                paddingTop: insets.top + spacing.xl,
-                paddingBottom: spacing.xxl + 24,
-                paddingHorizontal: spacing.xl,
+                paddingTop: insets.top + spacing.xxl + 8,
+                paddingBottom: spacing.xxl + 36,
               },
             ]}>
-            <View style={[styles.decorCircle, styles.decorTopRight]} />
-            <View style={[styles.decorCircle, styles.decorBottomLeft]} />
+            <View style={[styles.accentCircle, styles.accentTopRight]} />
+            <View style={[styles.accentCircle, styles.accentBottomLeft]} />
+            <View style={[styles.accentGridBox, styles.accentTile]} />
 
             <View
               style={[
-                styles.logoBadge,
-                shadows.md,
-                { borderRadius: radius.lg + 2 },
+                styles.brandMark,
+                { borderRadius: radius.md },
               ]}>
-              <Ionicons
-                name="storefront-outline"
-                size={34}
-                color={colors.primary}
-              />
+              <Ionicons name="cube-outline" size={30} color="#FFFFFF" />
             </View>
 
-            <Text style={[typography.display, styles.heroTitle]}>
-              IMS Mobile
-            </Text>
-            <Text style={[typography.body, styles.heroSubtitle]}>
+            <Text style={styles.brandWordmark}>IMS MOBILE</Text>
+            <Text style={styles.brandTagline}>
               Smart Inventory & Point of Sale
             </Text>
           </View>
 
-          {/* Overlapping Elevated Login Card */}
+          {/* Overlapping Rounded White Sheet */}
           <View
             style={[
-              styles.cardWrap,
-              { paddingHorizontal: spacing.lg },
+              styles.sheet,
+              {
+                backgroundColor: colors.surface,
+                paddingHorizontal: spacing.xl,
+                paddingTop: spacing.md,
+                paddingBottom: Math.max(insets.bottom, spacing.lg) + spacing.md,
+                gap: spacing.md,
+              },
             ]}>
-            <View
-              style={[
-                styles.card,
-                shadows.md,
-                {
-                  backgroundColor: colors.surface,
-                  borderColor: colors.border,
-                  padding: spacing.xl,
-                  gap: spacing.md,
-                },
-              ]}>
-              <View style={{ gap: 2 }}>
-                <Text style={[typography.title, { color: colors.text }]}>
-                  Welcome Back
-                </Text>
-                <Text style={[typography.caption, { color: colors.textMuted }]}>
-                  Sign in with your staff account to continue
+            <View style={styles.handleWrap}>
+              <View
+                style={[styles.handle, { backgroundColor: colors.border }]}
+              />
+            </View>
+
+            <View style={[styles.sheetHeader, { gap: spacing.xs }]}>
+              <Text
+                style={[
+                  typography.title,
+                  styles.sheetTitle,
+                  { color: colors.primary },
+                ]}>
+                Login your account
+              </Text>
+              <Text
+                style={[
+                  typography.caption,
+                  styles.sheetSubtitle,
+                  { color: colors.textMuted },
+                ]}>
+                We need to authenticate you before proceeding{'\n'}Please enter
+                your details to continue
+              </Text>
+            </View>
+
+            {authError ? (
+              <View
+                style={[
+                  styles.errorBanner,
+                  {
+                    backgroundColor: colors.dangerBg,
+                    borderRadius: radius.md,
+                    padding: spacing.md,
+                    gap: spacing.sm,
+                  },
+                ]}>
+                <Ionicons
+                  name="alert-circle-outline"
+                  size={18}
+                  color={colors.danger}
+                />
+                <Text
+                  style={[
+                    typography.caption,
+                    styles.errorText,
+                    { color: colors.danger },
+                  ]}>
+                  {authError}
                 </Text>
               </View>
+            ) : null}
 
-              {authError ? (
-                <View
-                  style={[
-                    styles.errorBanner,
-                    {
-                      backgroundColor: colors.dangerBg,
-                      borderRadius: radius.sm,
-                      padding: spacing.md,
-                      gap: spacing.sm,
-                    },
-                  ]}>
-                  <Ionicons
-                    name="alert-circle-outline"
-                    size={18}
-                    color={colors.danger}
-                  />
-                  <Text
-                    style={[
-                      typography.caption,
-                      styles.errorText,
-                      { color: colors.danger },
-                    ]}>
-                    {authError}
-                  </Text>
-                </View>
-              ) : null}
-
+            <View style={{ gap: spacing.md }}>
               <Controller
                 control={control}
                 name="email"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <Input
-                    label="Email"
-                    required
+                    pill
                     leftIcon="mail-outline"
-                    placeholder="admin@example.com"
+                    placeholder="Enter your email"
                     keyboardType="email-address"
                     autoCapitalize="none"
                     autoComplete="email"
@@ -208,9 +212,8 @@ export default function LoginScreen() {
                 name="password"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <Input
+                    pill
                     inputRef={passwordRef}
-                    label="Password"
-                    required
                     leftIcon="lock-closed-outline"
                     placeholder="Enter your password"
                     secureTextEntry={!showPassword}
@@ -232,145 +235,97 @@ export default function LoginScreen() {
                   />
                 )}
               />
+            </View>
 
+            <View style={[styles.ctaWrap, { marginTop: spacing.xs }]}>
               <Button
-                label="Sign In"
-                icon="log-in-outline"
+                label="Login"
                 size="lg"
                 fullWidth
-                onPress={handleSubmit(onSubmit)}
-                style={{ marginTop: spacing.xs }}
+                onPress={() => {
+                  void handleSubmit(onSubmit)();
+                }}
+                style={shadows.md}
               />
-
-              {/* Quick Demo Divider */}
-              <View style={[styles.dividerRow, { gap: spacing.sm }]}>
-                <View
-                  style={[
-                    styles.dividerLine,
-                    { backgroundColor: colors.border },
-                  ]}
-                />
-                <Text
-                  style={[
-                    typography.caption,
-                    styles.dividerText,
-                    { color: colors.textMuted },
-                  ]}>
-                  OR QUICK DEMO
-                </Text>
-                <View
-                  style={[
-                    styles.dividerLine,
-                    { backgroundColor: colors.border },
-                  ]}
-                />
-              </View>
-
-              {/* Compact Side-by-Side Role Tiles */}
-              <View style={[styles.roleRow, { gap: spacing.sm }]}>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => handleDemoLogin('ADMIN')}
-                  style={({ pressed }) => [
-                    styles.roleTile,
-                    {
-                      backgroundColor: colors.surfaceMuted,
-                      borderColor: colors.border,
-                      borderRadius: radius.md,
-                      padding: spacing.md,
-                      gap: spacing.sm,
-                      opacity: pressed ? 0.8 : 1,
-                    },
-                  ]}>
-                  <View
-                    style={[
-                      styles.roleIcon,
-                      {
-                        backgroundColor: colors.warningBg,
-                        borderRadius: radius.full,
-                      },
-                    ]}>
-                    <Ionicons
-                      name="shield-checkmark-outline"
-                      size={18}
-                      color={colors.warning}
-                    />
-                  </View>
-                  <View style={styles.roleText}>
-                    <Text
-                      numberOfLines={1}
-                      style={[typography.label, { color: colors.text }]}>
-                      Admin
-                    </Text>
-                    <Text
-                      numberOfLines={1}
-                      style={[
-                        typography.caption,
-                        styles.roleEmail,
-                        { color: colors.textMuted },
-                      ]}>
-                      admin@example.com
-                    </Text>
-                  </View>
-                </Pressable>
-
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => handleDemoLogin('CASHIER')}
-                  style={({ pressed }) => [
-                    styles.roleTile,
-                    {
-                      backgroundColor: colors.surfaceMuted,
-                      borderColor: colors.border,
-                      borderRadius: radius.md,
-                      padding: spacing.md,
-                      gap: spacing.sm,
-                      opacity: pressed ? 0.8 : 1,
-                    },
-                  ]}>
-                  <View
-                    style={[
-                      styles.roleIcon,
-                      {
-                        backgroundColor: colors.infoBg,
-                        borderRadius: radius.full,
-                      },
-                    ]}>
-                    <Ionicons
-                      name="cart-outline"
-                      size={18}
-                      color={colors.info}
-                    />
-                  </View>
-                  <View style={styles.roleText}>
-                    <Text
-                      numberOfLines={1}
-                      style={[typography.label, { color: colors.text }]}>
-                      Cashier
-                    </Text>
-                    <Text
-                      numberOfLines={1}
-                      style={[
-                        typography.caption,
-                        styles.roleEmail,
-                        { color: colors.textMuted },
-                      ]}>
-                      cashier@example.com
-                    </Text>
-                  </View>
-                </Pressable>
-              </View>
             </View>
-          </View>
 
-          <Text
-            style={[
-              typography.caption,
-              styles.footer,
-              { color: colors.textMuted, marginTop: spacing.xl },
-            ]}>
-            IMS Mobile v1.0 · UI Preview Mode
-          </Text>
+            {/* Quick Demo Divider */}
+            <View
+              style={[
+                styles.dividerRow,
+                { gap: spacing.sm, marginTop: spacing.sm },
+              ]}>
+              <View
+                style={[styles.dividerLine, { backgroundColor: colors.border }]}
+              />
+              <Text
+                style={[
+                  typography.caption,
+                  styles.dividerText,
+                  { color: colors.textMuted },
+                ]}>
+                OR QUICK DEMO
+              </Text>
+              <View
+                style={[styles.dividerLine, { backgroundColor: colors.border }]}
+              />
+            </View>
+
+            <View style={[styles.demoRow, { gap: spacing.sm }]}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => handleDemoLogin('ADMIN')}
+                style={({ pressed }) => [
+                  styles.demoPill,
+                  {
+                    backgroundColor: colors.surfaceMuted,
+                    borderColor: colors.border,
+                    borderRadius: radius.full,
+                    opacity: pressed ? 0.8 : 1,
+                  },
+                ]}>
+                <Ionicons
+                  name="shield-checkmark-outline"
+                  size={16}
+                  color={colors.primary}
+                />
+                <Text style={[typography.label, { color: colors.text }]}>
+                  Admin Demo
+                </Text>
+              </Pressable>
+
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => handleDemoLogin('CASHIER')}
+                style={({ pressed }) => [
+                  styles.demoPill,
+                  {
+                    backgroundColor: colors.surfaceMuted,
+                    borderColor: colors.border,
+                    borderRadius: radius.full,
+                    opacity: pressed ? 0.8 : 1,
+                  },
+                ]}>
+                <Ionicons
+                  name="cart-outline"
+                  size={16}
+                  color={colors.primary}
+                />
+                <Text style={[typography.label, { color: colors.text }]}>
+                  Cashier Demo
+                </Text>
+              </Pressable>
+            </View>
+
+            <Text
+              style={[
+                typography.caption,
+                styles.footer,
+                { color: colors.textMuted, marginTop: spacing.md },
+              ]}>
+              admin@example.com · cashier@example.com (UI Preview)
+            </Text>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
@@ -385,52 +340,91 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   hero: {
+    backgroundColor: '#0F172A',
     alignItems: 'center',
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    justifyContent: 'center',
     overflow: 'hidden',
     position: 'relative',
+    minHeight: 270,
   },
-  decorCircle: {
+  accentCircle: {
     position: 'absolute',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 999,
   },
-  decorTopRight: {
-    width: 180,
-    height: 180,
-    top: -60,
-    right: -50,
+  accentTopRight: {
+    width: 220,
+    height: 220,
+    top: -80,
+    right: -70,
+    backgroundColor: 'rgba(11, 87, 208, 0.34)',
   },
-  decorBottomLeft: {
-    width: 140,
-    height: 140,
-    bottom: -45,
-    left: -40,
+  accentBottomLeft: {
+    width: 190,
+    height: 190,
+    bottom: -75,
+    left: -65,
+    backgroundColor: 'rgba(59, 130, 246, 0.18)',
   },
-  logoBadge: {
-    width: 68,
-    height: 68,
-    backgroundColor: '#FFFFFF',
+  accentGridBox: {
+    position: 'absolute',
+    transform: [{ rotate: '18deg' }],
+    borderRadius: 24,
+  },
+  accentTile: {
+    width: 96,
+    height: 96,
+    bottom: 24,
+    right: 26,
+    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  brandMark: {
+    width: 58,
+    height: 58,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.22)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,
   },
-  heroTitle: {
+  brandWordmark: {
     color: '#FFFFFF',
+    fontSize: 24,
+    fontWeight: '800',
+    letterSpacing: 3.5,
+  },
+  brandTagline: {
+    color: 'rgba(255, 255, 255, 0.72)',
+    fontSize: 13,
+    marginTop: 6,
+  },
+  sheet: {
+    flex: 1,
+    marginTop: -28,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+  },
+  handleWrap: {
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  handle: {
+    width: 38,
+    height: 4,
+    borderRadius: 999,
+  },
+  sheetHeader: {
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  sheetTitle: {
     textAlign: 'center',
   },
-  heroSubtitle: {
-    color: 'rgba(255, 255, 255, 0.86)',
+  sheetSubtitle: {
     textAlign: 'center',
-    marginTop: 4,
-  },
-  cardWrap: {
-    marginTop: -36,
-  },
-  card: {
-    borderWidth: 1,
-    borderRadius: 20,
+    lineHeight: 18,
   },
   errorBanner: {
     flexDirection: 'row',
@@ -440,10 +434,12 @@ const styles = StyleSheet.create({
     flex: 1,
     fontWeight: '600',
   },
+  ctaWrap: {
+    paddingHorizontal: 16,
+  },
   dividerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
   },
   dividerLine: {
     flex: 1,
@@ -454,27 +450,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.8,
   },
-  roleRow: {
+  demoRow: {
     flexDirection: 'row',
   },
-  roleTile: {
+  demoPill: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-  },
-  roleIcon: {
-    width: 34,
-    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  roleText: {
-    flex: 1,
-    gap: 1,
-  },
-  roleEmail: {
-    fontSize: 10.5,
+    gap: 6,
+    borderWidth: 1,
+    minHeight: 42,
+    paddingHorizontal: 12,
   },
   footer: {
     textAlign: 'center',

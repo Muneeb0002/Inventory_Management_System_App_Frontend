@@ -20,8 +20,8 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: colors.surface },
-        headerTintColor: colors.text,
+        headerStyle: { backgroundColor: colors.primary },
+        headerTintColor: '#FFFFFF',
         headerShadowVisible: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
@@ -29,15 +29,34 @@ export default function TabsLayout() {
           backgroundColor: colors.tabBar,
           borderTopColor: colors.tabBarBorder,
         },
+        tabBarLabelStyle: {
+          fontWeight: '600',
+          fontSize: 11,
+        },
       }}>
       <Tabs.Screen
         name="dashboard"
         options={{
           title: 'Dashboard',
+          headerShown: false,
           href: admin ? undefined : null,
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="stats-chart-outline"
+              size={size}
+              color={typeof color === 'string' ? color : colors.textMuted}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="inventory"
+        options={{
+          title: 'Inventory',
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons
+              name="grid-outline"
               size={size}
               color={typeof color === 'string' ? color : colors.textMuted}
             />
@@ -51,19 +70,6 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="cart-outline"
-              size={size}
-              color={typeof color === 'string' ? color : colors.textMuted}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="inventory"
-        options={{
-          title: 'Inventory',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons
-              name="cube-outline"
               size={size}
               color={typeof color === 'string' ? color : colors.textMuted}
             />
@@ -89,7 +95,7 @@ export default function TabsLayout() {
           title: 'More',
           tabBarIcon: ({ color, size }) => (
             <Ionicons
-              name="menu-outline"
+              name="settings-outline"
               size={size}
               color={typeof color === 'string' ? color : colors.textMuted}
             />

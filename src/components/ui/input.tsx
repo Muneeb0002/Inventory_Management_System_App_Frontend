@@ -22,6 +22,7 @@ interface InputProps extends TextInputProps {
   rightIcon?: IconName;
   onRightIconPress?: () => void;
   inputRef?: Ref<ComponentRef<typeof TextInput>>;
+  pill?: boolean;
 }
 
 export function Input({
@@ -33,6 +34,7 @@ export function Input({
   rightIcon,
   onRightIconPress,
   inputRef,
+  pill = false,
   onFocus,
   onBlur,
   style,
@@ -63,8 +65,8 @@ export function Input({
           {
             backgroundColor: colors.surface,
             borderColor,
-            borderRadius: radius.md,
-            paddingHorizontal: spacing.md,
+            borderRadius: pill ? radius.full : radius.md,
+            paddingHorizontal: pill ? spacing.lg : spacing.md,
             gap: spacing.sm,
           },
         ]}>
