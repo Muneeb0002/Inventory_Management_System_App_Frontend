@@ -1,0 +1,113 @@
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+
+import { useAppTheme } from '@/theme';
+
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'danger'
+  | 'ghost';
+export type ButtonSize = 'sm' | 'md' | 'lg';
+
+interface ButtonProps {
+  label: string;
+  onPress: () => void;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  disabled?: boolean;
+  loading?: boolean;
+  fullWidth?: boolean;
+  style?: StyleProp<ViewStyle>;
+}
+
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  size = 'md',
+  disabled = false,
+  loading = false,
+  fullWidth = false,
+  style,
+}: ButtonProps) {
+  const { colors, radius, spacing } = useAppTheme();
+
+  const backgroundColor =
+    variant === 'primary'
+      ? colors.primary
+      : variant === 'secondary'
+        ? colors.surfaceMuted
+        : variant === 'danger'
+          ? colors.danger
+          : 'transparent';
+
+  const textColor =
+    variant === 'primary'
+      ? colors.primaryText
+      : variant === 'danger'
+        ? '#FFFFFF'
+        : variant === 'outline'
+          ? colors.primary
+          : colors.text;
+
+  const borderColor =
+    variant === 'outline'
+      ? colors.primary
+      : variant === 'secondary'
+        ? colors.border
+        : 'transparent';
+
+  const verticalPadding =
+    size === 'sm' ? spacing.sm : size === 'lg' ? spacing.lg - 2 : spacing.md;
+  const fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 15;
+  const isDisabled = disabled || loading;
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={isDisabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.base,
+        {
+          backgroundColor,
+          borderColor,
+          borderWidth: variant === 'outline' || variant === 'secondary' ? 1 : 0,
+          borderRadius: radius.md,
+          paddingVertical: verticalPadding,
+          paddingHorizontal: spacing.lg,
+          opacity: isDisabled ? 0.55 : pressed ? 0.85 : 1,
+          alignSelf: fullWidth ? 'stretch' : 'auto',
+        },
+        style,
+      ]}>
+      {loading ? (
+        <ActivityIndicator size="small" color={textColor} />
+      ) : (
+        <Text style={[styles.label, { color: textColor, fontSize }]}>
+          {label}
+        </Text>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    minHeight: 44,
+  },
+  label: {
+    fontWeight: '600',
+  },
+});
