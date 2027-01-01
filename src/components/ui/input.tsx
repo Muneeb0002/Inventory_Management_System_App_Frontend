@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState, type ComponentProps } from 'react';
+import { type ComponentProps, type ComponentRef, type Ref, useState } from 'react';
 import {
   Pressable,
   StyleSheet,
@@ -21,6 +21,7 @@ interface InputProps extends TextInputProps {
   leftIcon?: IconName;
   rightIcon?: IconName;
   onRightIconPress?: () => void;
+  inputRef?: Ref<ComponentRef<typeof TextInput>>;
 }
 
 export function Input({
@@ -31,6 +32,7 @@ export function Input({
   leftIcon,
   rightIcon,
   onRightIconPress,
+  inputRef,
   onFocus,
   onBlur,
   style,
@@ -74,6 +76,7 @@ export function Input({
           />
         ) : null}
         <TextInput
+          ref={inputRef}
           placeholderTextColor={colors.textMuted}
           onFocus={(event) => {
             setIsFocused(true);
