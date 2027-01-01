@@ -23,6 +23,11 @@ export const ROUTES = {
   stockInForProduct: (productId: number | string): Href =>
     ({ pathname: '/stock/in', params: { productId: String(productId) } }) as Href,
   STOCK_ADJUST: '/stock/adjust' as Href,
+  stockAdjustForProduct: (productId: number | string): Href =>
+    ({
+      pathname: '/stock/adjust',
+      params: { productId: String(productId) },
+    }) as Href,
   STOCK_MOVEMENTS: '/stock/movements' as Href,
 
   customerDetail: (id: number | string): Href =>
@@ -36,4 +41,6 @@ export const ROUTES = {
   STAFF_NEW: '/staff/new' as Href,
 
   SCANNER: '/scanner' as Href,
+  scannerForTarget: (target: 'inventory' | 'product-form' | 'pos'): Href =>
+    ({ pathname: '/scanner', params: { target } }) as Href,
 } as const;

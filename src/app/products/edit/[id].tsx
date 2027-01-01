@@ -1,18 +1,30 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 
-import { ScreenPlaceholder } from '@/components/ui';
+import { AdminGuard } from '@/components/auth';
+import { ProductForm } from '@/components/inventory';
+import { EmptyState, Screen } from '@/components/ui';
+import { useInventoryStore } from '@/store';
 
 export default function EditProductScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const productId = id ?? '10';
+  const products = useInventoryStore((state) => state.products);
+  const product = products.find((p) => p.id === Number(id));
 
   return (
-    <ScreenPlaceholder
-      title={`Edit Product #${productId}`}
-      routePath={`/products/edit/${productId}`}
-      phase="Phase 4"
-      access="ADMIN"
-      description="Update product details and prices. currentStock cannot be modified here — use Stock In or Adjust Stock."
-    />
+    <AdminGuard>
+      {product ? (
+        <ProductForm mode="edit" initialProduct={product} />
+      ) : (
+        <Screen edges={['left', 'right', 'bottom']}>
+          <EmptyState
+            icon="cube-outline"
+            title="Product Not Found"
+            description="Could not find the product you are trying to edit."
+            actionLabel="Go Back"
+            onAction={() => router.back()}
+          />
+        </Screen>
+      )}
+    </AdminGuard>
   );
 }
