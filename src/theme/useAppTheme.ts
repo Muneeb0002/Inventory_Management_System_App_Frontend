@@ -5,6 +5,7 @@ import {
   darkColors,
   lightColors,
   radius,
+  shadows,
   spacing,
   typography,
 } from './tokens';
@@ -13,6 +14,7 @@ export interface AppTheme {
   colors: AppColors;
   spacing: typeof spacing;
   radius: typeof radius;
+  shadows: typeof shadows;
   typography: typeof typography;
   isDark: boolean;
 }
@@ -25,6 +27,7 @@ export function useAppTheme(): AppTheme {
     colors: isDark ? darkColors : lightColors,
     spacing,
     radius,
+    shadows,
     typography,
     isDark,
   };

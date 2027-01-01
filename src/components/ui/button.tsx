@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import type { ComponentProps } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -8,6 +10,8 @@ import {
 } from 'react-native';
 
 import { useAppTheme } from '@/theme';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export type ButtonVariant =
   | 'primary'
@@ -22,6 +26,8 @@ interface ButtonProps {
   onPress: () => void;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  icon?: IconName;
+  iconPosition?: 'left' | 'right';
   disabled?: boolean;
   loading?: boolean;
   fullWidth?: boolean;
@@ -33,6 +39,8 @@ export function Button({
   onPress,
   variant = 'primary',
   size = 'md',
+  icon,
+  iconPosition = 'left',
   disabled = false,
   loading = false,
   fullWidth = false,
@@ -68,6 +76,7 @@ export function Button({
   const verticalPadding =
     size === 'sm' ? spacing.sm : size === 'lg' ? spacing.lg - 2 : spacing.md;
   const fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 15;
+  const iconSize = size === 'sm' ? 16 : size === 'lg' ? 20 : 18;
   const isDisabled = disabled || loading;
 
   return (
@@ -84,6 +93,7 @@ export function Button({
           borderRadius: radius.md,
           paddingVertical: verticalPadding,
           paddingHorizontal: spacing.lg,
+          gap: spacing.sm,
           opacity: isDisabled ? 0.55 : pressed ? 0.85 : 1,
           alignSelf: fullWidth ? 'stretch' : 'auto',
         },
@@ -92,9 +102,17 @@ export function Button({
       {loading ? (
         <ActivityIndicator size="small" color={textColor} />
       ) : (
-        <Text style={[styles.label, { color: textColor, fontSize }]}>
-          {label}
-        </Text>
+        <>
+          {icon && iconPosition === 'left' ? (
+            <Ionicons name={icon} size={iconSize} color={textColor} />
+          ) : null}
+          <Text style={[styles.label, { color: textColor, fontSize }]}>
+            {label}
+          </Text>
+          {icon && iconPosition === 'right' ? (
+            <Ionicons name={icon} size={iconSize} color={textColor} />
+          ) : null}
+        </>
       )}
     </Pressable>
   );

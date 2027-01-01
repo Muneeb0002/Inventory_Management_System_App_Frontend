@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
+import { toastConfig } from '@/components/ui';
 import { useAppTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -106,7 +107,7 @@ export default function RootLayout() {
               }}
             />
           </Stack>
-          <Toast />
+          <Toast config={toastConfig} topOffset={56} />
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

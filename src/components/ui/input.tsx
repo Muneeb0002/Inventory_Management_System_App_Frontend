@@ -1,4 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useState, type ComponentProps } from 'react';
 import {
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -8,42 +11,106 @@ import {
 
 import { useAppTheme } from '@/theme';
 
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
 interface InputProps extends TextInputProps {
   label?: string;
+  required?: boolean;
   error?: string;
   helperText?: string;
+  leftIcon?: IconName;
+  rightIcon?: IconName;
+  onRightIconPress?: () => void;
 }
 
 export function Input({
   label,
+  required = false,
   error,
   helperText,
+  leftIcon,
+  rightIcon,
+  onRightIconPress,
+  onFocus,
+  onBlur,
   style,
   ...props
 }: InputProps) {
   const { colors, radius, spacing, typography } = useAppTheme();
+  const [isFocused, setIsFocused] = useState(false);
+
+  const borderColor = error
+    ? colors.danger
+    : isFocused
+      ? colors.primary
+      : colors.border;
 
   return (
     <View style={{ gap: spacing.xs }}>
       {label ? (
-        <Text style={[typography.label, { color: colors.text }]}>{label}</Text>
+        <Text style={[typography.label, { color: colors.text }]}>
+          {label}
+          {required ? (
+            <Text style={{ color: colors.danger }}> *</Text>
+          ) : null}
+        </Text>
       ) : null}
-      <TextInput
-        placeholderTextColor={colors.textMuted}
+      <View
         style={[
-          styles.input,
+          styles.field,
           {
             backgroundColor: colors.surface,
-            borderColor: error ? colors.danger : colors.border,
+            borderColor,
             borderRadius: radius.md,
-            color: colors.text,
             paddingHorizontal: spacing.md,
-            paddingVertical: spacing.md,
+            gap: spacing.sm,
           },
-          style,
-        ]}
-        {...props}
-      />
+        ]}>
+        {leftIcon ? (
+          <Ionicons
+            name={leftIcon}
+            size={18}
+            color={isFocused ? colors.primary : colors.textMuted}
+          />
+        ) : null}
+        <TextInput
+          placeholderTextColor={colors.textMuted}
+          onFocus={(event) => {
+            setIsFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setIsFocused(false);
+            onBlur?.(event);
+          }}
+          style={[
+            styles.input,
+            {
+              color: colors.text,
+              paddingVertical: spacing.md,
+            },
+            style,
+          ]}
+          {...props}
+        />
+        {rightIcon ? (
+          onRightIconPress ? (
+            <Pressable
+              accessibilityRole="button"
+              hitSlop={8}
+              onPress={onRightIconPress}
+              style={({ pressed }) => pressed && styles.iconPressed}>
+              <Ionicons
+                name={rightIcon}
+                size={20}
+                color={colors.textSecondary}
+              />
+            </Pressable>
+          ) : (
+            <Ionicons name={rightIcon} size={18} color={colors.textMuted} />
+          )
+        ) : null}
+      </View>
       {error ? (
         <Text style={[typography.caption, { color: colors.danger }]}>
           {error}
@@ -58,9 +125,17 @@ export function Input({
 }
 
 const styles = StyleSheet.create({
-  input: {
+  field: {
+    flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: 1,
-    fontSize: 15,
     minHeight: 46,
+  },
+  input: {
+    flex: 1,
+    fontSize: 15,
+  },
+  iconPressed: {
+    opacity: 0.65,
   },
 });

@@ -1,3 +1,5 @@
+import { Platform, type ViewStyle } from 'react-native';
+
 export const lightColors = {
   primary: '#0F766E',
   primaryMuted: '#CCFBF1',
@@ -20,6 +22,8 @@ export const lightColors = {
   dangerBg: '#FEE2E2',
   info: '#1D4ED8',
   infoBg: '#DBEAFE',
+
+  overlay: 'rgba(15, 23, 42, 0.5)',
 
   tabBar: '#FFFFFF',
   tabBarBorder: '#E2E8F0',
@@ -48,6 +52,8 @@ export const darkColors = {
   info: '#60A5FA',
   infoBg: '#1E3A8A',
 
+  overlay: 'rgba(2, 6, 23, 0.72)',
+
   tabBar: '#0F172A',
   tabBarBorder: '#1E293B',
 } as const;
@@ -71,6 +77,7 @@ export interface AppColors {
   dangerBg: string;
   info: string;
   infoBg: string;
+  overlay: string;
   tabBar: string;
   tabBarBorder: string;
 }
@@ -90,6 +97,37 @@ export const radius = {
   lg: 16,
   full: 999,
 } as const;
+
+export const shadows: Record<'sm' | 'md', ViewStyle> = {
+  sm: Platform.select<ViewStyle>({
+    ios: {
+      shadowColor: '#0F172A',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.06,
+      shadowRadius: 3,
+    },
+    android: {
+      elevation: 2,
+    },
+    default: {
+      boxShadow: '0px 1px 3px rgba(15, 23, 42, 0.08)',
+    },
+  }),
+  md: Platform.select<ViewStyle>({
+    ios: {
+      shadowColor: '#0F172A',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.1,
+      shadowRadius: 10,
+    },
+    android: {
+      elevation: 5,
+    },
+    default: {
+      boxShadow: '0px 4px 12px rgba(15, 23, 42, 0.12)',
+    },
+  }),
+};
 
 export const typography = {
   display: {

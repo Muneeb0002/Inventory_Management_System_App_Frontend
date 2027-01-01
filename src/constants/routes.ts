@@ -20,6 +20,8 @@ export const ROUTES = {
     `/products/edit/${id}` as Href,
 
   STOCK_IN: '/stock/in' as Href,
+  stockInForProduct: (productId: number | string): Href =>
+    ({ pathname: '/stock/in', params: { productId: String(productId) } }) as Href,
   STOCK_ADJUST: '/stock/adjust' as Href,
   STOCK_MOVEMENTS: '/stock/movements' as Href,
 
