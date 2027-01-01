@@ -52,9 +52,31 @@ export const stockAdjustSchema = z.object({
   note: z.string().trim().min(1, 'Reason note is required for stock adjustment'),
 });
 
+/** Form schemas using string quantities for TextInput + zodResolver compatibility. */
+export const stockInFormSchema = z.object({
+  productId: z.number().int().positive('Select a product'),
+  quantity: z
+    .string()
+    .trim()
+    .regex(/^[1-9]\d*$/, 'Enter a positive whole number'),
+  note: z.string().trim(),
+  billImageUri: z.string(),
+});
+
+export const stockAdjustFormSchema = z.object({
+  productId: z.number().int().positive('Select a product'),
+  quantity: z
+    .string()
+    .trim()
+    .regex(/^[1-9]\d*$/, 'Enter a positive whole number'),
+  note: z.string().trim().min(1, 'Reason note is required for stock adjustment'),
+});
+
 export type CreateCategoryFormValues = z.infer<typeof createCategorySchema>;
 export type CreateProductFormValues = z.infer<typeof createProductSchema>;
 export type ProductFormValues = z.infer<typeof productFormSchema>;
 export type UpdateProductFormValues = z.infer<typeof updateProductSchema>;
 export type StockInFormValues = z.infer<typeof stockInSchema>;
 export type StockAdjustFormValues = z.infer<typeof stockAdjustSchema>;
+export type StockInFormInputValues = z.infer<typeof stockInFormSchema>;
+export type StockAdjustFormInputValues = z.infer<typeof stockAdjustFormSchema>;
